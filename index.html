@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="gu">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>મને માફ કરજો</title>
+  <style>
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #fff6f8;
+      font-family: 'Noto Sans Gujarati', sans-serif;
+      padding: 20px;
+    }
+
+    .container {
+      display: flex;
+      /* flex-wrap: wrap; */
+      gap: 20px;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .card {
+      flex: 1 1 400px;
+      max-width: 420px;
+      background: #fff;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.08);
+      padding: 24px;
+      text-align: center;
+    }
+
+    .heart {
+      font-size: 70px;
+      margin: 0 auto 10px;
+      display: block;
+      animation: beat 1.6s infinite;
+      transform-origin: center;
+    }
+
+    @keyframes beat {
+      0% {transform: scale(0.95);}
+      50% {transform: scale(1.1);}
+      100% {transform: scale(0.95);}
+    }
+
+    h1 {
+      margin: 0;
+      font-size: 24px;
+      color: #ff4d6d;
+    }
+
+    p {
+      margin: 8px 0 14px;
+      font-size: 15px;
+      color: #444;
+    }
+
+    /* Make textarea bigger */
+    textarea {
+      width: 100%;
+      min-height: 300px; /* increased height */
+      border-radius: 12px;
+      border: 1px solid #f3d7dd;
+      padding: 16px; /* more padding for comfort */
+      font-size: 15px;
+      resize: vertical;
+      box-sizing: border-box;
+    }
+
+    .joke-box {
+      flex: 1 1 200px;
+      max-width: 220px;
+      background: #fff;
+      border-radius: 14px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.08);
+      padding: 16px;
+      font-size: 14px;
+      color: #333;
+      line-height: 1.5;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .joke-title {
+      font-weight: bold;
+      color: #ff4d6d;
+      margin-bottom: 10px;
+      font-size: 16px;
+      text-align: center;
+    }
+
+    .joke-text {
+      font-style: italic;
+      transition: opacity 0.5s ease;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 900px) {
+      .card {
+        max-width: 100%;
+      }
+      .joke-box {
+        max-width: 100%;
+      }
+      .container{
+        flex-wrap: wrap;
+      }
+    }
+
+    @media (max-width: 500px) {
+      h1 {
+        font-size: 20px;
+      }
+      p, textarea {
+        font-size: 14px;
+      }
+      .heart {
+        font-size: 60px;
+      }
+      textarea {
+        min-height: 280px; /* slightly smaller on very small screens */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="card">
+      <div class="heart">❤️</div>
+      <h1>મને માફ કરજો Ayu🥺</h1>
+      <p>હું ખરેખર દિલથી માફી માંગું છું.તમે મારા માટે બહુ ખાસ છો.</p>
+      <textarea>
+Mari પ્રિય Ayu,
+
+મારી ભૂલ માટે હું દિલથી માફી માંગું છું.મને ખબર છે મારા શબ્દો/કાર્યોથી તમને દુઃખ પહોંચ્યું — આ માટે હું દિલથી માફી માંગું છું.મને તમારી વાત સમજવાની તક આપી દે. તમારુ હસવું અને ખુશ રહેવું મારા માટે બહુ મહત્ત્વનું છે.તમારી ખુશી મારા માટે બધું છે. મને જેતલુ ગુસો કરવા હોય કરી લો આયુ સજા આપી દો જે આપવી હોય એ પણ સાચે મા તમારી હસી વગર બધુ સુનુ છે.🥺😭
+ચાલો ગુસ્સો ભૂલીને ફરીથી એકસાથે હસીએ.
+
+પ્રેમથી,
+Your Oppa
+      </textarea>
+    </div>
+
+    <div class="joke-box">
+      <div class="joke-title">😄 મીઠું જોક</div>
+      <div class="joke-text" id="joke">લોડિંગ...</div>
+    </div>
+  </div>
+
+  <script>
+    const jokes = [
+      "જોક: એક દિવસ માસ્ટરે પુછ્યું – 'શિક્ષણ વગર જીવન અપૂર્ણ છે, એવું કોણ કહે છે?' વિદ્યાર્થી બોલ્યો – 'મારા મોબાઇલમાં નેટપેક પુરો થઈ જાય ત્યારે મને જ સમજાય છે! 📱😂'",
+      "જોક: ડોક્ટરે પેશન્ટને કહ્યું – 'તમને સવારમાં દવા લેવી છે કે રાત્રે?' પેશન્ટ બોલ્યો – 'ડૉક્ટર સાહેબ, ફ્રી ફૂડ સાથે આવે ત્યારે જ દવા ખાઈશ! 🍛🤣'",
+      "જોક: એક મિત્ર બીજાને બોલ્યો – 'તું બહુ આળસુ છે.' બીજો બોલ્યો – 'હું આળસુ નથી, હું તો Energy Saving Mode પર ચાલું છું! 🔋😂'",
+      "જોક: શિક્ષકે કહ્યું – 'વાત કરવાનું બંધ કરો!' વિદ્યાર્થી બોલ્યો – 'સાહેબ, WhatsAppમાં તો last seen હટાવી દઈએ છીએ, પણ અહીં Mic Off ક્યાં છે? 🎤😆'",
+      "જોક: પપ્પાએ પુછ્યું – 'બેટા, પરીક્ષા કેવી ગઈ?' બેટો – 'પેપર તો Easy હતું, પણ પેનનો Wi-Fi બંધ હતો એટલે Download નહીં કરી શક્યો! 📝🤣'"
+    ];    
+
+    const jokeText = document.getElementById("joke");
+    function showJoke() {
+      const j = jokes[Math.floor(Math.random() * jokes.length)];
+      jokeText.style.opacity = 0;
+      setTimeout(() => {
+        jokeText.textContent = j;
+        jokeText.style.opacity = 1;
+      }, 400);
+    }
+    showJoke();
+    setInterval(showJoke, 15000);
+  </script>
+</body>
+</html>
